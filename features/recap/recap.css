@@ -1,0 +1,188 @@
+/*
+ * Recap 2026 · Direction B "Comet Streak"
+ * Ported from the design canvas. On the canvas each slide loops every 8s;
+ * here the entrance plays once and holds, and the exit runs when the viewer
+ * moves on (.rc-slide[data-phase="exit"]).
+ */
+
+.rc-slide {
+  --rc-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --rc-ease-in: cubic-bezier(.55, 0, .7, .2);
+  --rc-ease-in-out: cubic-bezier(.65, 0, .35, 1);
+}
+
+.rc-slide[data-phase="exit"] * {
+  animation-delay: 0s !important;
+}
+
+/* Shared: copy fades up into place */
+@keyframes rc-fade-up-in { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+@keyframes rc-fade-out { to { opacity: 0 } }
+@keyframes rc-fade-in { from { opacity: 0 } to { opacity: 1 } }
+
+/* ---------- 01 Opening · Zoom ignition ---------- */
+@keyframes rc-o-ring-in { 0% { transform: scale(.15); opacity: 0 } 38% { opacity: 1 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes rc-o-ring-out { to { transform: scale(1.9); opacity: 0 } }
+@keyframes rc-o-zoom-in { 0%, 29% { transform: scale(.12); opacity: 0; filter: blur(8px) } 79% { transform: scale(1.1); opacity: 1; filter: blur(0) } 100% { transform: scale(1); opacity: 1 } }
+@keyframes rc-o-zoom-out { to { transform: scale(2.4); opacity: 0 } }
+@keyframes rc-o-up-out { to { transform: scale(1.3); opacity: 0 } }
+.rc-slide[data-phase="enter"] .rc-o-ring { animation: rc-o-ring-in 2.1s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-o-ring { animation: rc-o-ring-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-o-zoom { animation: rc-o-zoom-in 1.92s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-o-zoom { animation: rc-o-zoom-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-o-up { animation: rc-fade-up-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-o-up { animation: rc-o-up-out .45s var(--rc-ease-in) forwards }
+
+/* ---------- 02A Greeting · Chat stack ---------- */
+@keyframes rc-g-in-in { from { opacity: 0; transform: translateY(60px) } to { opacity: 1; transform: none } }
+@keyframes rc-g-pop-in { 0%, 45% { opacity: 0; transform: translateY(80px) scale(.6) } 82% { opacity: 1; transform: scale(1.08) } 100% { opacity: 1; transform: none } }
+@keyframes rc-g-stack-out { to { opacity: 0; transform: translateY(-420px) } }
+@keyframes rc-g-up-out { to { opacity: 0; transform: translateY(-120px) } }
+.rc-g-pop { transform-origin: 20% 100% }
+.rc-slide[data-phase="enter"] .rc-g-in { animation: rc-g-in-in .72s var(--rc-ease-out) both }
+.rc-slide[data-phase="enter"] .rc-g-pop { animation: rc-g-pop-in 1.76s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-g-in,
+.rc-slide[data-phase="exit"] .rc-g-pop { animation: rc-g-stack-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-g-up { animation: rc-fade-up-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-g-up { animation: rc-g-up-out .45s var(--rc-ease-in) forwards }
+
+/* ---------- 02B Greeting ranking · Bar race ---------- */
+@keyframes rc-r-bar-in { 0% { transform: scaleX(0) } 80% { transform: scaleX(1.03) } 100% { transform: scaleX(1) } }
+@keyframes rc-r-bar-out { to { transform: scaleX(0) } }
+@keyframes rc-r-row-in { from { opacity: 0; transform: translateX(-24px) } to { opacity: 1; transform: none } }
+@keyframes rc-r-row-out { to { opacity: 0; transform: translateX(-40px) } }
+.rc-r-bar { transform-origin: left }
+.rc-slide[data-phase="enter"] .rc-r-bar { animation: rc-r-bar-in 1.2s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-r-bar { animation: rc-r-bar-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-r-row { animation: rc-r-row-in .64s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-r-row { animation: rc-r-row-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-r-up { animation: rc-fade-up-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-r-up { animation: rc-fade-out .45s var(--rc-ease-in) forwards }
+
+/* ---------- 03A Clip shoutout · Flip panel ---------- */
+@keyframes rc-f-left-in { 0% { opacity: 0; transform: none } 44% { opacity: 1 } 100% { opacity: 1; transform: translate(-18px, -16px) rotate(-9deg) } }
+@keyframes rc-f-left-out { from { transform: translate(-18px, -16px) rotate(-9deg) } to { opacity: 0; transform: translate(-420px, -40px) rotate(-30deg) } }
+@keyframes rc-f-right-in { 0% { opacity: 0; transform: none } 44% { opacity: 1 } 100% { opacity: 1; transform: translate(16px, -6px) rotate(7deg) } }
+@keyframes rc-f-right-out { from { transform: translate(16px, -6px) rotate(7deg) } to { opacity: 0; transform: translate(420px, -40px) rotate(30deg) } }
+@keyframes rc-f-flip-in { 0%, 33% { opacity: 0; transform: rotateY(-100deg) } 44% { opacity: 1 } 81% { transform: rotateY(14deg) } 100% { opacity: 1; transform: none } }
+@keyframes rc-f-flip-out { to { opacity: 0; transform: rotateY(95deg) } }
+.rc-slide[data-phase="enter"] .rc-f-left { animation: rc-f-left-in 1.44s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-f-left { animation: rc-f-left-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-f-right { animation: rc-f-right-in 1.44s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-f-right { animation: rc-f-right-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-f-flip { animation: rc-f-flip-in 2.16s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-f-flip { animation: rc-f-flip-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-f-up { animation: rc-fade-up-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-f-up { animation: rc-fade-out .45s var(--rc-ease-in) forwards }
+
+/* ---------- 03B Clip ranking · Orbit arrival ---------- */
+@keyframes rc-x-arrive-in { 0%, 30% { opacity: 0; transform: translate(var(--rc-from-x), var(--rc-from-y)) scale(.4) } 80% { opacity: 1; transform: scale(1.12) } 100% { opacity: 1; transform: none } }
+@keyframes rc-x-orbit-in { from { opacity: 0; transform: scale(.6) rotate(-60deg) } to { opacity: 1; transform: none } }
+@keyframes rc-x-orbit-out { to { opacity: 0; transform: scale(.3) rotate(120deg) } }
+.rc-slide[data-phase="enter"] .rc-x-arrive { animation: rc-x-arrive-in 1.6s cubic-bezier(.34, 1.3, .64, 1) both }
+.rc-slide[data-phase="exit"] .rc-x-arrive { animation: rc-fade-out .3s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-x-orbit { animation: rc-x-orbit-in .96s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-x-orbit { animation: rc-x-orbit-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-x-up { animation: rc-fade-up-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-x-up { animation: rc-fade-out .45s var(--rc-ease-in) forwards }
+
+/* ---------- 04 Drop image · Gravity ---------- */
+@keyframes rc-d-drop-in { 0% { transform: translateY(-720px) } 60% { transform: translateY(0) scale(1.1, .86) } 80% { transform: translateY(-26px) scale(.97, 1.03) } 100% { transform: none } }
+@keyframes rc-d-drop-out { to { transform: translateY(760px) } }
+@keyframes rc-d-floor-in { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes rc-d-floor-out { to { transform: scaleX(0) } }
+@keyframes rc-d-up-out { to { opacity: 0; transform: translateY(40px) } }
+.rc-d-drop { transform-origin: 50% 100% }
+.rc-slide[data-phase="enter"] .rc-d-drop { animation: rc-d-drop-in 1.2s cubic-bezier(.5, 0, .3, 1) both }
+.rc-slide[data-phase="exit"] .rc-d-drop { animation: rc-d-drop-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-d-floor { animation: rc-d-floor-in .64s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-d-floor { animation: rc-d-floor-out .2s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-d-up { animation: rc-fade-up-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-d-up { animation: rc-d-up-out .45s var(--rc-ease-in) forwards }
+
+/* ---------- 05 Auto-export · Progress lift ---------- */
+@keyframes rc-e-fill-in { 0%, 18% { transform: scaleX(0) } 100% { transform: scaleX(1) } }
+@keyframes rc-e-number-in { 0%, 56% { opacity: 0; transform: translateY(90px) } 85% { opacity: 1; transform: translateY(-10px) } 100% { opacity: 1; transform: none } }
+@keyframes rc-e-slide-left-out { to { opacity: 0; transform: translateX(-420px) } }
+@keyframes rc-e-chevron { 0% { opacity: 0; transform: translateY(80px) } 30%, 60% { opacity: 1 } 100% { opacity: 0; transform: translateY(-120px) } }
+@keyframes rc-e-uploading-in { 0%, 85% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes rc-e-done-in { 0%, 79% { opacity: 0 } 100% { opacity: 1 } }
+.rc-e-fill { transform-origin: left }
+.rc-e-chevron { animation: rc-e-chevron 1.8s linear infinite both }
+.rc-slide[data-phase="enter"] .rc-e-fill { animation: rc-e-fill-in 1.36s var(--rc-ease-in-out) both }
+.rc-slide[data-phase="enter"] .rc-e-number { animation: rc-e-number-in 2.16s var(--rc-ease-out) both }
+.rc-slide[data-phase="enter"] .rc-e-uploading { animation: rc-e-uploading-in 1.44s linear both }
+.rc-slide[data-phase="enter"] .rc-e-done { animation: rc-e-done-in 1.52s linear both }
+.rc-slide[data-phase="enter"] .rc-e-up { animation: rc-fade-up-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-e-shift { animation: rc-e-slide-left-out .45s var(--rc-ease-in) forwards }
+
+/* ---------- 06 Dead by Daylight · Slow reveal ---------- */
+@keyframes rc-dbd-rise-in { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes rc-dbd-scan-in { 0%, 12% { opacity: 0; transform: translateY(-10px) } 24% { opacity: 1 } 97% { opacity: 1; transform: translateY(850px) } 100% { opacity: 0; transform: translateY(850px) } }
+@keyframes rc-dbd-reveal-in { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0 0 0 0) } }
+.rc-dbd-rise { transform-origin: bottom }
+.rc-dbd-scan { opacity: 0 }
+.rc-slide[data-phase="enter"] .rc-dbd-rise { animation: rc-dbd-rise-in 1.76s var(--rc-ease-in-out) both }
+.rc-slide[data-phase="enter"] .rc-dbd-scan { animation: rc-dbd-scan-in 2.8s linear both }
+.rc-slide[data-phase="enter"] .rc-dbd-reveal { animation: rc-dbd-reveal-in 1.12s var(--rc-ease-in-out) both }
+.rc-slide[data-phase="enter"] .rc-dbd-fade { animation: rc-fade-in .96s ease-out both }
+.rc-slide[data-phase="exit"].rc-slide-dbd { animation: rc-fade-out .6s ease-in forwards }
+
+/* ---------- 07 Closing · Assemble ---------- */
+@keyframes rc-k-card-in { from { opacity: 0; transform: translateY(420px) rotate(8deg) } to { opacity: 1; transform: none } }
+@keyframes rc-k-left-in { 0% { transform: translateX(-460px) } 80% { transform: translateX(8px) } 100% { transform: none } }
+@keyframes rc-k-right-in { 0% { opacity: 0; transform: translateX(320px) } 75% { opacity: 1; transform: translateX(-8px) } 100% { opacity: 1; transform: none } }
+@keyframes rc-k-top-in { from { opacity: 0; transform: translateY(-90px) } to { opacity: 1; transform: none } }
+@keyframes rc-k-bottom-in { from { opacity: 0; transform: translateY(90px) } to { opacity: 1; transform: none } }
+.rc-slide[data-phase="enter"] .rc-k-card { animation: rc-k-card-in .6s var(--rc-ease-out) both }
+.rc-slide[data-phase="enter"] .rc-k-band { animation: rc-k-left-in .55s var(--rc-ease-out) .45s both }
+.rc-slide[data-phase="enter"] .rc-k-number { animation: rc-k-right-in .6s var(--rc-ease-out) .7s both }
+.rc-slide[data-phase="enter"] .rc-k-top { animation: rc-k-top-in .5s var(--rc-ease-out) .95s both }
+.rc-slide[data-phase="enter"] .rc-k-bottom { animation: rc-k-bottom-in .5s var(--rc-ease-out) 1.1s both }
+.rc-slide[data-phase="enter"] .rc-k-up { animation: rc-fade-up-in .5s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"].rc-slide-closing { animation: rc-fade-out .3s ease-in forwards }
+
+/* ---------- State · Empty ---------- */
+@keyframes rc-em-wipe-in { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes rc-em-up-in { from { opacity: 0; transform: translateX(-16px) } to { opacity: 1; transform: none } }
+.rc-em-wipe { transform-origin: left }
+.rc-slide[data-phase="enter"] .rc-em-wipe { animation: rc-em-wipe-in .6s var(--rc-ease-out) .2s both }
+.rc-slide[data-phase="enter"] .rc-em-up { animation: rc-em-up-in .6s var(--rc-ease-out) both }
+
+/* ---------- Download hint after a screenshot ---------- */
+@keyframes rc-download-shake {
+  0%, 100% { transform: none }
+  15% { transform: translateX(-4px) rotate(-7deg) }
+  30% { transform: translateX(4px) rotate(7deg) }
+  45% { transform: translateX(-3px) rotate(-5deg) }
+  60% { transform: translateX(3px) rotate(5deg) }
+  75% { transform: translateX(-2px) rotate(-3deg) }
+  90% { transform: translateX(2px) rotate(3deg) }
+}
+@keyframes rc-download-glow {
+  0%, 100% { box-shadow: 0 0 10px 2px color-mix(in srgb, var(--primary) 45%, transparent) }
+  50% { box-shadow: 0 0 28px 8px color-mix(in srgb, var(--primary) 80%, transparent) }
+}
+/* The static glow is what stays when reduced motion turns the animations off. */
+.rc-download-hint {
+  box-shadow: 0 0 20px 5px color-mix(in srgb, var(--primary) 65%, transparent);
+  animation: rc-download-shake .6s ease-in-out 3, rc-download-glow 1.2s ease-in-out infinite;
+}
+
+/*
+ * Reduced motion: every slide shows its still state at once,
+ * and slides change with a 200ms cross-fade only.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .rc-slide *,
+  .rc-slide[data-phase] * { animation: none !important }
+  .rc-slide[data-phase="enter"] { animation: rc-fade-in .2s linear both !important }
+  .rc-slide[data-phase="exit"] { animation: rc-fade-out .2s linear forwards !important }
+  .rc-dbd-scan { display: none }
+  .rc-e-uploading { opacity: 0 }
+  .rc-e-chevron { opacity: .5 }
+}
+
+/* While the frame is saved as an image, show every slide in its finished state. */
+.rc-capturing .rc-slide,
+.rc-capturing .rc-slide * { animation: none !important }
