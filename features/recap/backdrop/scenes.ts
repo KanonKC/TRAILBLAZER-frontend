@@ -368,6 +368,49 @@ const dbd: SceneFactory = ({ scene, accent }) => {
     };
 };
 
+/* 06B Your channel: uploaded files as cubes spiralling up a helix, over a sound wave. */
+const profile: SceneFactory = ({ scene, camera, accent }) => {
+    const rand = rng(9);
+    camera.position.set(0, 1.5, 11);
+    camera.lookAt(0, 0, 0);
+    const count = 26;
+    const edgeGeometry = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1));
+    const cubes = Array.from({ length: count }, (_, i) => {
+        const group = new THREE.Group();
+        group.add(new THREE.LineSegments(edgeGeometry, new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.4 })));
+        group.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.06, depthWrite: false })));
+        group.userData = { i, size: 0.28 + rand() * 0.34, spin: (rand() - 0.5) * 0.8, phase: rand() * 6 };
+        scene.add(group);
+        return group;
+    });
+    const wavePoints = 90;
+    const wavePositions = new Float32Array(wavePoints * 3);
+    const wave = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.35 }));
+    wave.geometry.setAttribute("position", new THREE.BufferAttribute(wavePositions, 3));
+    scene.add(wave);
+    return (t) => {
+        const build = easeOutCubic(t / 1.8);
+        cubes.forEach((cube) => {
+            const d = cube.userData;
+            const k = d.i / count;
+            const angle = k * Math.PI * 5 + t * 0.35;
+            const radius = 1.5 + 0.8 * Math.sin(k * 6 + d.phase);
+            const rise = mix(-6, -4.4 + k * 8.4, build);
+            cube.position.set(Math.cos(angle) * radius * 1.4, rise, Math.sin(angle) * radius - 1);
+            cube.scale.setScalar(d.size * build);
+            cube.rotation.set(t * d.spin, t * d.spin * 0.7 + d.phase, 0);
+        });
+        for (let i = 0; i < wavePoints; i++) {
+            const x = (i / (wavePoints - 1) - 0.5) * 9;
+            const envelope = Math.sin((i / (wavePoints - 1)) * Math.PI);
+            wavePositions[i * 3] = x;
+            wavePositions[i * 3 + 1] = -3.9 + Math.sin(x * 2.2 - t * 3) * 0.35 * envelope * (0.5 + 0.5 * Math.sin(t * 1.3 + x));
+            wavePositions[i * 3 + 2] = -1;
+        }
+        wave.geometry.attributes.position.needsUpdate = true;
+    };
+};
+
 /* 07 Closing: shards from every slide converge into a golden constellation. */
 const closing: SceneFactory = ({ scene, camera, accent }) => {
     const rand = rng(8);
@@ -411,5 +454,6 @@ export const SCENES: Partial<Record<RecapSlideId, SceneFactory>> = {
     drop,
     export: exportScene,
     dbd,
+    profile,
     closing,
 };

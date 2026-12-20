@@ -128,6 +128,14 @@
 .rc-slide[data-phase="enter"] .rc-dbd-fade { animation: rc-fade-in .96s ease-out both }
 .rc-slide[data-phase="exit"].rc-slide-dbd { animation: rc-fade-out .6s ease-in forwards }
 
+/* ---------- 06B Your channel · Stat cards ---------- */
+@keyframes rc-p-card-in { 0% { opacity: 0; transform: translateY(40px) scale(.9) } 70% { opacity: 1; transform: translateY(-4px) scale(1.02) } 100% { opacity: 1; transform: none } }
+@keyframes rc-p-card-out { to { opacity: 0; transform: translateY(30px) } }
+.rc-slide[data-phase="enter"] .rc-p-card { animation: rc-p-card-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-p-card { animation: rc-p-card-out .45s var(--rc-ease-in) forwards }
+.rc-slide[data-phase="enter"] .rc-p-up { animation: rc-fade-up-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-p-up { animation: rc-fade-out .45s var(--rc-ease-in) forwards }
+
 /* ---------- 07 Closing · Assemble ---------- */
 @keyframes rc-k-card-in { from { opacity: 0; transform: translateY(420px) rotate(8deg) } to { opacity: 1; transform: none } }
 @keyframes rc-k-left-in { 0% { transform: translateX(-460px) } 80% { transform: translateX(8px) } 100% { transform: none } }

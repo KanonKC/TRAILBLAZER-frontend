@@ -36,6 +36,7 @@ export const MOCK_RECAP: RecapData = {
     dropImage: { count: 1207 },
     exportVideo: { count: 142 },
     deadByDaylight: { killerCount: 318, perkCount: 245 },
+    profile: { memberSince: "2025-03-14T09:00:00.000Z", widgetCount: 6, uploadedFileCount: 38, uploadedSizeMb: 42.6, audioDurationMs: 1_545_000 },
 };
 
 export const MOCK_EMPTY_RECAP: RecapData = {
@@ -49,4 +50,5 @@ export const MOCK_EMPTY_RECAP: RecapData = {
     dropImage: null,
     exportVideo: null,
     deadByDaylight: null,
+    profile: null,
 };

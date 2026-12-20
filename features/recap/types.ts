@@ -4,6 +4,18 @@ export interface RecapPerson {
     avatarUrl?: string;
 }
 
+export interface RecapProfile {
+    /** ISO timestamp the channel joined. */
+    memberSince: string;
+    /** Widgets the channel has set up by the end of the year. */
+    widgetCount: number;
+    /** Files uploaded during the year. */
+    uploadedFileCount: number;
+    uploadedSizeMb: number;
+    /** Total length of the audio files uploaded during the year. */
+    audioDurationMs: number;
+}
+
 export interface RecapData {
     year: number;
     channelName: string;
@@ -18,6 +30,8 @@ export interface RecapData {
     dropImage: { count: number } | null;
     exportVideo: { count: number } | null;
     deadByDaylight: { killerCount: number | null; perkCount: number | null } | null;
+    /** About the channel itself; null when there is nothing to show. */
+    profile: RecapProfile | null;
 }
 
 export type RecapSlideId =
@@ -29,6 +43,7 @@ export type RecapSlideId =
     | "drop"
     | "export"
     | "dbd"
+    | "profile"
     | "closing"
     | "empty";
 

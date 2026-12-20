@@ -19,6 +19,7 @@ import { ExportSlide } from "./slides/ExportSlide";
 import { DbdSlide } from "./slides/DbdSlide";
 import { ClosingSlide } from "./slides/ClosingSlide";
 import { EmptySlide } from "./slides/EmptySlide";
+import { ProfileSlide } from "./slides/ProfileSlide";
 import { RecapBackdrop } from "./RecapBackdrop";
 
 const BRAND_ORANGE = "#f97316";
@@ -110,6 +111,10 @@ export function RecapStory({ initialRecap }: { initialRecap: RecapData }) {
                         onPrevious={story.goPrevious}
                     />
                 );
+            case "profile":
+                return recap.profile ? (
+                    <ProfileSlide year={recap.year} profile={recap.profile} onNext={story.goNext} onPrevious={story.goPrevious} />
+                ) : null;
             case "closing":
                 return (
                     <ClosingSlide
