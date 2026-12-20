@@ -19,6 +19,10 @@ import { ExportSlide } from "./slides/ExportSlide";
 import { DbdSlide } from "./slides/DbdSlide";
 import { ClosingSlide } from "./slides/ClosingSlide";
 import { EmptySlide } from "./slides/EmptySlide";
+import { ProfileSlide } from "./slides/ProfileSlide";
+import { RecapBackdrop } from "./RecapBackdrop";
+
+const BRAND_ORANGE = "#f97316";
 
 export function RecapStory({ initialRecap }: { initialRecap: RecapData }) {
     const story = useRecapStory(initialRecap);
@@ -39,6 +43,25 @@ export function RecapStory({ initialRecap }: { initialRecap: RecapData }) {
     const showsChrome = currentSlide.id !== "empty";
     const isDownloadHighlighted = useScreenshotHint(showsChrome);
     const showsHeader = showsChrome && currentSlide.id !== "closing";
+
+    const backdropAccent = (() => {
+        switch (currentSlide.id) {
+            case "greeting":
+            case "greeting-rank":
+                return recap.widgetColors["first-word"] ?? BRAND_ORANGE;
+            case "clip":
+            case "clip-rank":
+                return recap.widgetColors["clip-shoutout"] ?? BRAND_ORANGE;
+            case "drop":
+                return recap.widgetColors["drop-image"] ?? BRAND_ORANGE;
+            case "export":
+                return recap.widgetColors["export-video"] ?? BRAND_ORANGE;
+            case "dbd":
+                return "#8b0000";
+            default:
+                return BRAND_ORANGE;
+        }
+    })();
 
     const renderSlide = () => {
         switch (currentSlide.id) {
@@ -88,6 +111,10 @@ export function RecapStory({ initialRecap }: { initialRecap: RecapData }) {
                         onPrevious={story.goPrevious}
                     />
                 );
+            case "profile":
+                return recap.profile ? (
+                    <ProfileSlide year={recap.year} profile={recap.profile} onNext={story.goNext} onPrevious={story.goPrevious} />
+                ) : null;
             case "closing":
                 return (
                     <ClosingSlide
@@ -133,6 +160,7 @@ export function RecapStory({ initialRecap }: { initialRecap: RecapData }) {
                         aria-live="polite"
                         className={cn("rc-slide absolute inset-0", `rc-slide-${currentSlide.id}`)}
                     >
+                        <RecapBackdrop slideId={currentSlide.id} accent={backdropAccent} />
                         <RecapTapHintsContext.Provider value={story.showTapHints}>
                             {renderSlide()}
                         </RecapTapHintsContext.Provider>

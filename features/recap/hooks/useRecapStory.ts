@@ -37,6 +37,7 @@ function buildSlides(recap: RecapData): RecapSlide[] {
         if (deadByDaylight && (deadByDaylight.killerCount !== null || deadByDaylight.perkCount !== null)) {
             slideIds.push("dbd");
         }
+        if (recap.profile) slideIds.push("profile");
         slideIds.push("closing");
     }
 
