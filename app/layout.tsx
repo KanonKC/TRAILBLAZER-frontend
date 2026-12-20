@@ -9,7 +9,7 @@ const anuphan = Anuphan({
 
 const kanit = Kanit({
   subsets: ['latin'],
-  weight: ['300', '400', '700', '800'],
+  weight: ['300', '400', '600', '700', '800'],
   variable: '--font-kanit',
 });
 
@@ -29,6 +29,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { FloatingSupport } from "@/components/floating-support";
 import { ReferralTracker } from "@/components/referral-tracker";
 import { ConditionalFooter } from "@/components/conditional-footer";
+import { RecapReadyBar } from "@/features/recap/components/RecapReadyBar";
 
 // ... existing imports
 
@@ -45,6 +46,7 @@ export default function RootLayout({
         <UserProvider>
           <ReferralTracker />
           <Navbar />
+          <RecapReadyBar />
           <main className="flex-1">
             {children}
           </main>

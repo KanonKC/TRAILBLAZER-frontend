@@ -44,8 +44,8 @@ export default function Navbar() {
         setTier(tier.tier);
     };
 
-    // Hide navbar on overlay pages
-    if (pathname?.startsWith("/overlays")) {
+    // Hide navbar on overlay pages and the full-screen Recap story
+    if (pathname?.startsWith("/overlays") || pathname?.startsWith("/recap")) {
         return null;
     }
 

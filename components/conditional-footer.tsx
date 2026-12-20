@@ -5,5 +5,6 @@ import { Footer } from "@/components/landing/footer";
 
 export function ConditionalFooter() {
   const pathname = usePathname();
-  return pathname?.startsWith("/overlays/") ? null : <Footer />;
+  const hidesFooter = pathname?.startsWith("/overlays/") || pathname?.startsWith("/recap");
+  return hidesFooter ? null : <Footer />;
 }
