@@ -186,3 +186,10 @@
 /* While the frame is saved as an image, show every slide in its finished state. */
 .rc-capturing .rc-slide,
 .rc-capturing .rc-slide * { animation: none !important }
+
+/* ---------- 3D backdrop (three.js canvas behind each slide) ---------- */
+.rc-bg { animation-fill-mode: both }
+.rc-slide[data-phase="enter"] .rc-bg { animation: rc-fade-in .8s var(--rc-ease-out) both }
+.rc-slide[data-phase="exit"] .rc-bg { animation: rc-fade-out .45s var(--rc-ease-in) forwards }
+/* The saved picture shows the backdrop fully faded in. */
+.rc-capturing .rc-slide .rc-bg { opacity: 1 }
