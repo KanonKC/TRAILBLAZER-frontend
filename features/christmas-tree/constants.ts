@@ -1,7 +1,7 @@
 export const WIDGET_SLUG = "christmas-tree";
 
 /** Artwork lives in public/christmas-tree. Replacing a file there changes it everywhere, no code change needed. */
-export const TREE_IMAGE = "/christmas-tree/tree.svg";
+export const TREE_IMAGE = "/christmas-tree/tree.webp";
 /** Width / height of the tree image. Ornament positions are fractions of this canvas. */
 export const CANVAS_RATIO = 4 / 5;
 /** Ornament size at scale 1, as a percentage of the canvas width. */
