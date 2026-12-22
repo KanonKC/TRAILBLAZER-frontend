@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { getChristmasTreeEventUrl } from "@/features/christmas-tree/api/christmasTree.api";
 import { getClipShoutoutEventUrl } from "@/features/clip-shoutout/api/clipShoutout.api";
 import { getDropImageEventUrl } from "@/features/drop-image/api/dropImage.api";
 import { getEndCreditEventUrl } from "@/features/end-credit/api/endCredit.api";
@@ -9,6 +10,7 @@ import { getReactiveRewardEventUrl } from "@/features/reactive-reward/api/reacti
 
 describe("widget event URLs", () => {
     it.each([
+        ["christmas tree", getChristmasTreeEventUrl, "/api/v1/events/christmas-tree/user-1"],
         ["clip shoutout", getClipShoutoutEventUrl, "/api/v1/events/clip-shoutout/user-1"],
         ["drop image", getDropImageEventUrl, "/api/v1/events/drop-image/user-1"],
         ["end credit", getEndCreditEventUrl, "/api/v1/events/end-credit/user-1"],
