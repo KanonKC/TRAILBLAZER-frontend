@@ -15,6 +15,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
+import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
 import WidgetQuickStartCard from "@/components/widget/widget-tab-card/WidgetQuickStartCard";
 import { WidgetStepper } from "@/components/widget/WidgetStepper/WidgetStepper";
@@ -98,7 +99,7 @@ export function RandomDbdPerkWidget({ initialConfig, widgetType }: { initialConf
                             isLoading={isSaving}
                         >
                             <p className="text-foreground text-base leading-relaxed">
-                                วิดเจ็ตนี้ช่วยให้ผู้ชมใช้แต้มช่องของคุณ เพื่อสุ่ม Perk โดยแยกการตั้งค่าระหว่าง Survivor และ Killer ได้อย่างอิสระ
+                                {WIDGET_OVERVIEWS["random-dbd-perk"]}
                             </p>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="p-4 border rounded-xl bg-card">

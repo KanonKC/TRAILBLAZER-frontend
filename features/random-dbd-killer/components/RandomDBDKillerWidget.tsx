@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 
+import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
 import WidgetQuickStartCard from "@/components/widget/widget-tab-card/WidgetQuickStartCard";
 import { WidgetStepper } from "@/components/widget/WidgetStepper/WidgetStepper";
@@ -86,7 +87,7 @@ export function RandomDBDKillerWidget({ initialConfig, widgetType }: { initialCo
                             isLoading={isSaving}
                         >
                             <p className="text-foreground text-base leading-relaxed">
-                                วิดเจ็ตนี้ช่วยให้ผู้ชมแลกแต้มช่องของคุณเพื่อสุ่มตัว Killer จาก Dead by Daylight ที่คุณเลือกไว้ล่วงหน้า แล้วแสดงผลลัพธ์บนหน้าจอสตรีมทันที
+                                {WIDGET_OVERVIEWS["random-dbd-killer"]}
                             </p>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="p-4 border rounded-xl bg-card">

@@ -11,8 +11,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { OBSSetupHelp } from "@/components/widget/OBSSetupHelp";
 import { SmartOverlayUrlInput } from "@/components/widget/SmartOverlayUrlInput";
+import { WidgetEnableStepContent, WidgetOverlayStepContent, WidgetSettingsStepContent } from "@/components/widget/WidgetSetupStepContent";
+import { WidgetStepper } from "@/components/widget/WidgetStepper/WidgetStepper";
+import WidgetStepperItems from "@/components/widget/WidgetStepper/WidgetStepperItems/WidgetStepperItems";
 import { WidgetConfigLayout } from "@/components/widget/layout/WidgetConfigLayout";
+import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
+import WidgetQuickStartCard from "@/components/widget/widget-tab-card/WidgetQuickStartCard";
 import WidgetSettingsCard from "@/components/widget/widget-tab-card/WidgetSettingsCard/WidgetSettingsCard";
 import WidgetSettingsCardContent from "@/components/widget/widget-tab-card/WidgetSettingsCard/WidgetSettingsCardContent";
 import WidgetSettingsCardFooter from "@/components/widget/widget-tab-card/WidgetSettingsCard/WidgetSettingsCardFooter";
@@ -44,9 +49,14 @@ export function NewYearCountdownWidget({ initialConfig, widgetType }: {
         <WidgetConfigLayout widgetType={widgetType}>
             {({ triggerRefresh }) => (
                 <Tabs value={countdown.activeTab} onValueChange={countdown.setActiveTab} className="w-full">
-                    <TabsList className={cn("mb-4 grid w-full", config ? "grid-cols-2" : "grid-cols-1")}>
+                    <TabsList className={cn("mb-4 grid w-full", config ? "grid-cols-3" : "grid-cols-1")}>
                         <TabsTrigger value="overview" className="cursor-pointer">ภาพรวม</TabsTrigger>
-                        {config && <TabsTrigger value="settings" className="cursor-pointer">ตั้งค่า</TabsTrigger>}
+                        {config && (
+                            <>
+                                <TabsTrigger value="quick-start" className="cursor-pointer">เริ่มต้นใช้งาน</TabsTrigger>
+                                <TabsTrigger value="settings" className="cursor-pointer">ตั้งค่า</TabsTrigger>
+                            </>
+                        )}
                     </TabsList>
 
                     <TabsContent value="overview">
@@ -60,7 +70,7 @@ export function NewYearCountdownWidget({ initialConfig, widgetType }: {
                             isLoading={isSaving}
                         >
                             <p className="text-base leading-relaxed text-foreground">
-                                นับถอยหลังสู่เที่ยงคืนวันที่ 1 มกราคม 2027 (เวลาไทย) บนหน้าจอสตรีม แสดงเป็นวัน ชั่วโมง นาที และวินาที
+                                {WIDGET_OVERVIEWS["new-year-countdown"]}
                             </p>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="rounded-xl border bg-card p-4">
@@ -76,6 +86,47 @@ export function NewYearCountdownWidget({ initialConfig, widgetType }: {
                             </div>
                         </WidgetOverviewCard>
                     </TabsContent>
+
+                    {config && (
+                        <TabsContent value="quick-start">
+                            <WidgetQuickStartCard>
+                                <WidgetStepper>
+                                    <WidgetStepperItems
+                                        items={[
+                                            {
+                                                step: 1,
+                                                title: "เปิดใช้งานวิดเจ็ต",
+                                                description: <WidgetEnableStepContent description="ตัวนับถอยหลังจะแสดงบนสตรีมเฉพาะตอนที่วิดเจ็ตเปิดอยู่" />,
+                                            },
+                                            {
+                                                step: 2,
+                                                title: "นำโอเวอร์เลย์ไปใส่ใน OBS",
+                                                description: (
+                                                    <WidgetOverlayStepContent
+                                                        description="นำ URL นี้ไปใส่ใน Browser Source ของ OBS แนะนำกว้าง 800 สูง 300 ใส่แล้วตัวเลขจะเริ่มเดินทันที"
+                                                        url={countdown.overlayUrl}
+                                                        slug={WIDGET_SLUG}
+                                                        onSuccess={countdown.setConfig}
+                                                        obsType="text"
+                                                    />
+                                                ),
+                                            },
+                                            {
+                                                step: 3,
+                                                title: "แต่งให้เข้ากับช่อง",
+                                                description: (
+                                                    <WidgetSettingsStepContent
+                                                        description="เลือกฟอนต์ สี และพื้นหลัง แล้วใส่ข้อความที่จะแสดงตอนเที่ยงคืนได้ในแท็บตั้งค่า กดบันทึกแล้วหน้าจอใน OBS จะเปลี่ยนตามทันที"
+                                                        onOpenSettings={() => countdown.setActiveTab("settings")}
+                                                    />
+                                                ),
+                                            },
+                                        ]}
+                                    />
+                                </WidgetStepper>
+                            </WidgetQuickStartCard>
+                        </TabsContent>
+                    )}
 
                     {config && style && (
                         <TabsContent value="settings">

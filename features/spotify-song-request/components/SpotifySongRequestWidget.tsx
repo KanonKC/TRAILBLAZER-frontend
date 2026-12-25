@@ -6,6 +6,7 @@ import { Music2, ListMusic, MessageSquare, Link2, AlertTriangle } from "lucide-r
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
+import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
 import WidgetQuickStartCard from "@/components/widget/widget-tab-card/WidgetQuickStartCard";
 import { WidgetStepper } from "@/components/widget/WidgetStepper/WidgetStepper";
@@ -93,7 +94,7 @@ export function SpotifySongRequestWidget({ initialConfig, widgetType }: { initia
                             isLoading={isSaving}
                         >
                             <p className="text-foreground text-base leading-relaxed">
-                                วิดเจ็ตนี้ช่วยให้ผู้ชมแลกแต้มช่องของคุณเพื่อขอเพลง Spotify บอทจะเพิ่มเพลงเข้าคิวอัตโนมัติและตอบกลับในแชท
+                                {WIDGET_OVERVIEWS["spotify-song-request"]}
                             </p>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="p-4 border rounded-xl bg-card">

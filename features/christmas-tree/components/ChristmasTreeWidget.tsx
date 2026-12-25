@@ -12,6 +12,7 @@ import { SmartOverlayUrlInput } from "@/components/widget/SmartOverlayUrlInput";
 import { WidgetEnableStepContent, WidgetOverlayStepContent } from "@/components/widget/WidgetSetupStepContent";
 import { WidgetStepper } from "@/components/widget/WidgetStepper/WidgetStepper";
 import WidgetStepperItems from "@/components/widget/WidgetStepper/WidgetStepperItems/WidgetStepperItems";
+import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
 import WidgetQuickStartCard from "@/components/widget/widget-tab-card/WidgetQuickStartCard";
 import WidgetSettingsCard from "@/components/widget/widget-tab-card/WidgetSettingsCard/WidgetSettingsCard";
@@ -65,7 +66,7 @@ export function ChristmasTreeWidget({ initialConfig, widgetType }: { initialConf
                             isLoading={isSaving}
                         >
                             <p className="text-base leading-relaxed text-foreground">
-                                ตั้งต้นสนเปล่า ๆ ไว้บนสตรีม แล้วแจกลิงก์ให้ผู้ชมเข้ามาช่วยกันตกแต่งคนละชิ้น โดยไม่ต้องล็อกอิน
+                                {WIDGET_OVERVIEWS["christmas-tree"]}
                             </p>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="rounded-xl border bg-card p-4">

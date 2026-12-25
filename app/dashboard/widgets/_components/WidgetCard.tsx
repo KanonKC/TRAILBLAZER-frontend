@@ -3,6 +3,7 @@
 import { Dice5, Play, Settings, Zap } from "lucide-react";
 import Link from "next/link";
 import { Card, CardDescription, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { getWidgetOverview } from "@/constants/widgetOverviews";
 import { ExtendedWidget, WidgetTypeMeta } from "@/services/widget.service";
 import { Button } from "@/components/ui/button";
 import { WidgetStatusSwitch } from "@/components/widget/WidgetStatusSwitch";
@@ -68,7 +69,7 @@ export const WidgetCard = ({
                     )}
                 </div>
                 <CardDescription className="text-base">
-                    {description}
+                    {getWidgetOverview(widgetType.slug, description)}
                 </CardDescription>
                 {(hasMultipleConfigs || apiWidget?.widget_type?.cost !== undefined) && (
                     <div className="flex items-center gap-1 mt-1">

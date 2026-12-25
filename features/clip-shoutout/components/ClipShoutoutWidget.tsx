@@ -15,6 +15,7 @@ import { Clock, Cog, MessageSquare, Video } from "lucide-react";
 import { MSDelaySlider } from "@/components/widget/MSDelaySlider";
 import { WidgetStepper } from "@/components/widget/WidgetStepper/WidgetStepper";
 import WidgetStepperItems from "@/components/widget/WidgetStepper/WidgetStepperItems/WidgetStepperItems";
+import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
 import WidgetQuickStartCard from "@/components/widget/widget-tab-card/WidgetQuickStartCard";
 import WidgetSettingsCard from "@/components/widget/widget-tab-card/WidgetSettingsCard/WidgetSettingsCard";
@@ -99,8 +100,7 @@ export function ClipShoutoutWidget({ initialConfig, widgetType }: { initialConfi
                             isLoading={isSaving}
                         >
                             <p className="text-foreground text-base leading-relaxed">
-                                เมื่อมีสตรีมเมอร์ท่านอื่นเข้ามาร่วม Raid ช่องของคุณ วิดเจ็ตนี้ช่วยให้การ Shoutout ดูโปรและน่าสนใจขึ้น!
-                                ระบบจะค้นหาและเล่นคลิปล่าสุดของพวกเขาบนหน้าจอของคุณอัตโนมัติ ทำให้ผู้ชมของคุณได้รู้จักแขกผู้มาเยือนแบบเห็นภาพจริง
+                                {WIDGET_OVERVIEWS["clip-shoutout"]}
                             </p>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="p-4 border rounded-xl bg-card">

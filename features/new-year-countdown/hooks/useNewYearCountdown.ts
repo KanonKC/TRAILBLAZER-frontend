@@ -38,7 +38,7 @@ export function useNewYearCountdown(initialConfig: NewYearCountdownConfig | null
         setIsEnabled(created.widget.enabled);
         setStyle(created.style);
         setFinishedMessage(created.finished_message ?? "");
-        setActiveTab("settings");
+        setActiveTab("quick-start");
         tbToast.success({ title: "เปิดใช้งานสำเร็จ" });
     }, "เปิดใช้งานไม่สำเร็จ", "Failed to enable");
 
