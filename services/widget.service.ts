@@ -65,6 +65,8 @@ export interface WidgetTypeMeta {
     slug: string;
     display_name: string;
     description: string | null;
+    /** Gallery card text. Empty until someone sets it in the admin panel. */
+    short_description?: string | null;
     cost: number;
     icon_url: string | null;
     theme_color: string | null;

@@ -22,7 +22,7 @@ export const WidgetCard = ({
     apiWidget,
     onSuccess
 }: WidgetCardProps) => {
-    const { display_name: title, description, icon_url, href, theme_color } = widgetType;
+    const { display_name: title, description, short_description, icon_url, href, theme_color } = widgetType;
     const isActive = widgetType.availability === "active" || (widgetType.availability === "whitelist_only" && isWhitelisted);
     const isEnabled = apiWidget?.enabled || false;
     const hasMultipleConfigs = widgetType.slug === "random-pool";
@@ -68,7 +68,7 @@ export const WidgetCard = ({
                     )}
                 </div>
                 <CardDescription className="text-base">
-                    {description}
+                    {short_description || description}
                 </CardDescription>
                 {(hasMultipleConfigs || apiWidget?.widget_type?.cost !== undefined) && (
                     <div className="flex items-center gap-1 mt-1">
