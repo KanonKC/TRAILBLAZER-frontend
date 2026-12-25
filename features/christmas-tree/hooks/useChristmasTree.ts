@@ -8,7 +8,6 @@ import {
     createChristmasTree,
     deleteChristmasTree,
     getChristmasTree,
-    refreshPublicKey,
     removeOrnament,
     updateChristmasTree,
 } from "../api/christmasTree.api";
@@ -23,7 +22,7 @@ export function useChristmasTree(initialConfig: ChristmasTreeConfig | null) {
 
     const origin = typeof window === "undefined" ? "" : window.location.origin;
     const overlayUrl = user && config ? `${origin}/overlays/${WIDGET_SLUG}/${user.id}?key=${config.widget.overlay_key ?? ""}` : "";
-    const publicUrl = config ? `${origin}/tree/${config.public_key}` : "";
+    const publicUrl = config ? `${origin}/tree/${config.widget.twitch_id}` : "";
 
     const handleEnable = () => runSaving(async () => {
         const created = await createChristmasTree();
@@ -46,11 +45,6 @@ export function useChristmasTree(initialConfig: ChristmasTreeConfig | null) {
         tbToast.success({ title: accepting ? "เปิดรับการตกแต่งแล้ว" : "ปิดรับการตกแต่งแล้ว" });
     }, "บันทึกไม่สำเร็จ", "Failed to update christmas tree");
 
-    const handleRefreshPublicKey = () => runSaving(async () => {
-        setConfig(await refreshPublicKey());
-        tbToast.success({ title: "เปลี่ยนลิงก์สำเร็จ" });
-    }, "เปลี่ยนลิงก์ไม่สำเร็จ", "Failed to refresh public link");
-
     const handleReload = () => runSaving(async () => {
         setConfig(await getChristmasTree());
     }, "โหลดต้นไม้ไม่สำเร็จ", "Failed to reload christmas tree");
@@ -65,6 +59,6 @@ export function useChristmasTree(initialConfig: ChristmasTreeConfig | null) {
     return {
         user, isUserLoading, config, setConfig, isEnabled, isSaving, activeTab, setActiveTab, handleStatusChange,
         overlayUrl, publicUrl, selectedId, setSelectedId,
-        handleEnable, handleDelete, handleAcceptingChange, handleRefreshPublicKey, handleReload, handleRemoveOrnament,
+        handleEnable, handleDelete, handleAcceptingChange, handleReload, handleRemoveOrnament,
     };
 }
