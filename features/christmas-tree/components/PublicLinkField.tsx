@@ -17,7 +17,7 @@ const iconButton = "h-8 w-8 hover:bg-transparent";
 
 /**
  * The link the streamer hands out. Looks like OverlayUrlInput, but this link is not a secret, so it is shown in full.
- * It never changes (it ends in the Twitch id), so closing the tree is how a streamer stops people who have it.
+ * It cannot be reset (it ends in the Twitch username), so closing the tree is how a streamer stops people who have it.
  */
 export function PublicLinkField({ url, accepting, onAcceptingChange, disabled }: PublicLinkFieldProps) {
     const [copied, setCopied] = useState(false);

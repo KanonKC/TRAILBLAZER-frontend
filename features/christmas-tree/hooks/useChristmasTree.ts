@@ -22,7 +22,7 @@ export function useChristmasTree(initialConfig: ChristmasTreeConfig | null) {
 
     const origin = typeof window === "undefined" ? "" : window.location.origin;
     const overlayUrl = user && config ? `${origin}/overlays/${WIDGET_SLUG}/${user.id}?key=${config.widget.overlay_key ?? ""}` : "";
-    const publicUrl = config ? `${origin}/tree/${config.widget.twitch_id}` : "";
+    const publicUrl = user && config ? `${origin}/tree/${user.username}` : "";
 
     const handleEnable = () => runSaving(async () => {
         const created = await createChristmasTree();
