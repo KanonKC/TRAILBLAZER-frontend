@@ -14,7 +14,6 @@ export interface Ornament {
 
 export interface ChristmasTreeConfig {
     id: string;
-    public_key: string;
     accepting: boolean;
     ornaments: Ornament[];
     widget: ExtendedWidget;
