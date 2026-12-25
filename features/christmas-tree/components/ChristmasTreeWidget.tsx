@@ -38,7 +38,14 @@ export function ChristmasTreeWidget({ initialConfig, widgetType }: { initialConf
         );
     }
 
-    const publicLink = <PublicLinkField url={tree.publicUrl} onRefresh={tree.handleRefreshPublicKey} disabled={isSaving} />;
+    const publicLink = (
+        <PublicLinkField
+            url={tree.publicUrl}
+            accepting={config?.accepting ?? true}
+            onAcceptingChange={tree.handleAcceptingChange}
+            disabled={isSaving}
+        />
+    );
 
     return (
         <WidgetConfigLayout widgetType={widgetType}>
@@ -49,8 +56,8 @@ export function ChristmasTreeWidget({ initialConfig, widgetType }: { initialConf
                         {config && (
                             <>
                                 <TabsTrigger value="quick-start" className="cursor-pointer">เริ่มต้น</TabsTrigger>
-                                <TabsTrigger value="tree" className="cursor-pointer">ต้นไม้</TabsTrigger>
                                 <TabsTrigger value="settings" className="cursor-pointer">ตั้งค่า</TabsTrigger>
+                                <TabsTrigger value="tree" className="cursor-pointer">ต้นไม้</TabsTrigger>
                             </>
                         )}
                     </TabsList>
