@@ -1,24 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, ExternalLink, RefreshCcw } from "lucide-react";
-import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { Check, Copy, ExternalLink, Lock, LockOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { tbToast } from "@/utils/tbToast";
 
-/** The link the streamer hands out. Unlike the overlay URL it is not a secret, so it is shown in full. */
-export function PublicLinkField({ url, onRefresh, disabled }: { url: string; onRefresh: () => void; disabled?: boolean }) {
+interface PublicLinkFieldProps {
+    url: string;
+    accepting: boolean;
+    onAcceptingChange: (accepting: boolean) => void;
+    disabled?: boolean;
+}
+
+const iconButton = "h-8 w-8 hover:bg-transparent";
+
+/**
+ * The link the streamer hands out. Looks like OverlayUrlInput, but this link is not a secret, so it is shown in full.
+ * It never changes (it ends in the Twitch id), so closing the tree is how a streamer stops people who have it.
+ */
+export function PublicLinkField({ url, accepting, onAcceptingChange, disabled }: PublicLinkFieldProps) {
     const [copied, setCopied] = useState(false);
 
     const copy = async () => {
@@ -31,32 +32,39 @@ export function PublicLinkField({ url, onRefresh, disabled }: { url: string; onR
         }
     };
 
+    const lockLabel = accepting ? "ปิดรับการตกแต่ง" : "เปิดรับการตกแต่ง";
+
     return (
-        <div className="flex gap-2">
-            <Input readOnly value={url} aria-label="ลิงก์สำหรับผู้ชม" onFocus={(event) => event.target.select()} className="font-mono text-sm" />
-            <Button type="button" variant="secondary" size="icon" aria-label="คัดลอกลิงก์" onClick={copy}>
-                {copied ? <Check className="text-success" /> : <Copy />}
-            </Button>
-            <Button asChild variant="secondary" size="icon">
-                <a href={url} target="_blank" rel="noopener noreferrer" aria-label="เปิดหน้าตกแต่ง"><ExternalLink /></a>
-            </Button>
-            <AlertDialog>
-                <AlertDialogTrigger asChild>
-                    <Button type="button" variant="secondary" size="icon" aria-label="เปลี่ยนลิงก์" disabled={disabled}><RefreshCcw /></Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                        <AlertDialogTitle>เปลี่ยนลิงก์สำหรับผู้ชมหรือไม่?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                            ลิงก์เดิมจะใช้ไม่ได้ทันที ของที่แขวนไว้แล้วยังอยู่ แต่ผู้ชมต้องใช้ลิงก์ใหม่ถ้าจะกลับมาแก้ไข
-                        </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                        <AlertDialogCancel>ยกเลิก</AlertDialogCancel>
-                        <AlertDialogAction onClick={onRefresh}>เปลี่ยนลิงก์</AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
-            </AlertDialog>
+        <div className="relative">
+            <Input
+                readOnly
+                value={url}
+                aria-label="ลิงก์สำหรับผู้ชม"
+                onClick={copy}
+                className="cursor-pointer pr-30 font-mono text-xs md:text-xs"
+            />
+            <div className="absolute right-0 top-0 flex h-full items-center gap-1 pr-2">
+                <Button asChild variant="ghost" size="icon" className={iconButton}>
+                    <a href={url} target="_blank" rel="noopener noreferrer" aria-label="เปิดหน้าตกแต่ง" title="เปิดหน้าตกแต่ง">
+                        <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                    </a>
+                </Button>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className={iconButton}
+                    aria-label={lockLabel}
+                    title={lockLabel}
+                    disabled={disabled}
+                    onClick={() => onAcceptingChange(!accepting)}
+                >
+                    {accepting ? <LockOpen className="h-4 w-4 text-muted-foreground" /> : <Lock className="h-4 w-4 text-warning" />}
+                </Button>
+                <Button type="button" variant="ghost" size="icon" className={iconButton} aria-label="คัดลอกลิงก์" title="คัดลอกลิงก์" onClick={copy}>
+                    {copied ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4 text-muted-foreground" />}
+                </Button>
+            </div>
         </div>
     );
 }

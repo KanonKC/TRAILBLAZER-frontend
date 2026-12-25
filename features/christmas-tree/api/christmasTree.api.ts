@@ -14,9 +14,6 @@ export const createChristmasTree = async (): Promise<ChristmasTreeConfig> =>
 export const updateChristmasTree = async (data: { accepting: boolean }): Promise<ChristmasTreeConfig> =>
     (await apiClient.put<ChristmasTreeConfig>(BASE, data)).data;
 
-export const refreshPublicKey = async (): Promise<ChristmasTreeConfig> =>
-    (await apiClient.post<ChristmasTreeConfig>(`${BASE}/refresh-public-key`, {})).data;
-
 /** Not the shared widget delete: this one also removes the pictures visitors uploaded. */
 export const deleteChristmasTree = async (): Promise<void> => {
     await apiClient.delete(BASE);

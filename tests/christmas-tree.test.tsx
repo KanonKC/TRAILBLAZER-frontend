@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getOverlayOrnaments, getPublicTree, PublicTreeError, saveOrnament } from "@/features/christmas-tree/api/christmasTree.api";
 import { ChristmasTreeOverlay } from "@/features/christmas-tree/components/ChristmasTreeOverlay";
 import { DecorateTreePage } from "@/features/christmas-tree/components/DecorateTreePage";
+import { PublicLinkField } from "@/features/christmas-tree/components/PublicLinkField";
 import type { Ornament } from "@/features/christmas-tree/types";
 
 vi.mock("@/features/christmas-tree/api/christmasTree.api", async (original) => ({
@@ -82,5 +83,19 @@ describe("public page", () => {
         vi.mocked(getPublicTree).mockRejectedValue(new PublicTreeError(404, ""));
         render(<DecorateTreePage publicKey="pub" />);
         expect(await screen.findByText("ไม่พบต้นคริสต์มาสนี้")).toBeInTheDocument();
+    });
+});
+
+describe("viewer link field", () => {
+    it("shows the link in full and can close and reopen decorating", () => {
+        const onAcceptingChange = vi.fn();
+        const url = "https://example.test/tree/123456";
+        const { rerender } = render(<PublicLinkField url={url} accepting onAcceptingChange={onAcceptingChange} />);
+        expect(screen.getByLabelText("ลิงก์สำหรับผู้ชม")).toHaveValue(url);
+        expect(screen.getByRole("link", { name: "เปิดหน้าตกแต่ง" })).toHaveAttribute("href", url);
+        fireEvent.click(screen.getByRole("button", { name: "ปิดรับการตกแต่ง" }));
+        rerender(<PublicLinkField url={url} accepting={false} onAcceptingChange={onAcceptingChange} />);
+        fireEvent.click(screen.getByRole("button", { name: "เปิดรับการตกแต่ง" }));
+        expect(onAcceptingChange.mock.calls).toEqual([[false], [true]]);
     });
 });
