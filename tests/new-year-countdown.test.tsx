@@ -1,12 +1,23 @@
-import { act, render, renderHook, screen } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CountdownDisplay } from "@/features/new-year-countdown/components/CountdownDisplay";
+import { NewYearCountdownWidget } from "@/features/new-year-countdown/components/NewYearCountdownWidget";
 import { PaintInput } from "@/features/new-year-countdown/components/StyleControls";
 import { effectsToFilter, paintToCss, secondsUntil, splitSeconds, withPaintType } from "@/features/new-year-countdown/countdown";
 import { useCountdownOverlay } from "@/features/new-year-countdown/hooks/useCountdownOverlay";
-import { CountdownStyle } from "@/features/new-year-countdown/types";
+import { CountdownStyle, NewYearCountdownConfig } from "@/features/new-year-countdown/types";
+import { WidgetTypeMeta } from "@/services/widget.service";
 
 vi.mock("@/features/new-year-countdown/fonts", () => ({ fontStyle: () => ({}), COUNTDOWN_FONTS: ["Kanit"] }));
+
+const { createNewYearCountdown } = vi.hoisted(() => ({ createNewYearCountdown: vi.fn() }));
+vi.mock("@/features/new-year-countdown/api/newYearCountdown.api", async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    createNewYearCountdown,
+}));
+vi.mock("@/components/user-context", () => ({ useUser: () => ({ user: { id: "user-1" }, isLoading: false }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("@/components/widget/QuotaMeter", () => ({ QuotaMeter: () => null }));
 
 const TARGET = "2027-01-01T00:00:00+07:00";
 const target = new Date(TARGET).getTime();
@@ -99,5 +110,27 @@ describe("countdown overlay", () => {
             act(() => send(null));
             expect(result.current.config).toBeNull();
         } finally { vi.useRealTimers(); }
+    });
+});
+
+describe("countdown quick start", () => {
+    it("opens after switching the widget on, and leads through OBS to the settings", async () => {
+        vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+        const config = {
+            id: "countdown-1", style, finished_message: null, target_at: TARGET,
+            widget: { id: "widget-1", enabled: true, overlay_key: "secret", widget_type: { cost: 1 } },
+        } as NewYearCountdownConfig;
+        createNewYearCountdown.mockResolvedValue(config);
+        render(<NewYearCountdownWidget initialConfig={null} widgetType={{ display_name: "New Year Countdown" } as WidgetTypeMeta} />);
+        expect(screen.queryByRole("tab", { name: "เริ่มต้นใช้งาน" })).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole("button", { name: /เปิดใช้งาน/ }));
+        await waitFor(() => expect(screen.getByRole("tab", { name: "เริ่มต้นใช้งาน" })).toHaveAttribute("aria-selected", "true"));
+        for (const title of ["เปิดใช้งานวิดเจ็ต", "นำโอเวอร์เลย์ไปใส่ใน OBS", "แต่งให้เข้ากับช่อง"]) {
+            expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
+        }
+
+        fireEvent.click(screen.getByRole("button", { name: /ไปที่.*ตั้งค่า/ }));
+        expect(screen.getByRole("tab", { name: "ตั้งค่า" })).toHaveAttribute("aria-selected", "true");
     });
 });
