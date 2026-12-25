@@ -3,7 +3,6 @@
 import type { ComponentType } from "react";
 import { Boxes, MessageSquare, Scale, Shuffle } from "lucide-react";
 import { RandomPoolController } from "../hooks/useRandomPool";
-import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
 
 const features: {
@@ -54,7 +53,10 @@ export function OverviewTab({
       isLoading={controller.busy}
     >
       <p className="text-base leading-relaxed text-foreground">
-        {WIDGET_OVERVIEWS["random-pool"]}
+        อยากให้คนดูแลก Channel Points แล้วลุ้นของแบบมีลูกเล่นไหม Random Pool
+        ให้คุณสร้างกองของรางวัลของตัวเองจากรูปและชื่อ
+        พอคนดูแลกแต้มระบบจะสุ่มให้ทันที รูปหมุนขึ้นจอใน OBS
+        และบอทพิมพ์ผลลงแชทให้เอง ไม่ต้องจับฉลากเอง ไม่ต้องพิมพ์ผลเอง
       </p>
       <div className="grid gap-4 md:grid-cols-2">
         {features.map(({ icon: Icon, color, title, description }) => (

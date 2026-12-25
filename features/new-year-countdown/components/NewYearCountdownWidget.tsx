@@ -15,7 +15,6 @@ import { WidgetEnableStepContent, WidgetOverlayStepContent, WidgetSettingsStepCo
 import { WidgetStepper } from "@/components/widget/WidgetStepper/WidgetStepper";
 import WidgetStepperItems from "@/components/widget/WidgetStepper/WidgetStepperItems/WidgetStepperItems";
 import { WidgetConfigLayout } from "@/components/widget/layout/WidgetConfigLayout";
-import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
 import WidgetQuickStartCard from "@/components/widget/widget-tab-card/WidgetQuickStartCard";
 import WidgetSettingsCard from "@/components/widget/widget-tab-card/WidgetSettingsCard/WidgetSettingsCard";
@@ -70,7 +69,7 @@ export function NewYearCountdownWidget({ initialConfig, widgetType }: {
                             isLoading={isSaving}
                         >
                             <p className="text-base leading-relaxed text-foreground">
-                                {WIDGET_OVERVIEWS["new-year-countdown"]}
+                                นับถอยหลังสู่เที่ยงคืนวันที่ 1 มกราคม 2027 (เวลาไทย) บนหน้าจอสตรีม แสดงเป็นวัน ชั่วโมง นาที และวินาที
                             </p>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="rounded-xl border bg-card p-4">

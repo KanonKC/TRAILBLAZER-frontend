@@ -3,7 +3,6 @@
 import { Dice5, Play, Settings, Zap } from "lucide-react";
 import Link from "next/link";
 import { Card, CardDescription, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { getWidgetOverview } from "@/constants/widgetOverviews";
 import { ExtendedWidget, WidgetTypeMeta } from "@/services/widget.service";
 import { Button } from "@/components/ui/button";
 import { WidgetStatusSwitch } from "@/components/widget/WidgetStatusSwitch";
@@ -23,7 +22,7 @@ export const WidgetCard = ({
     apiWidget,
     onSuccess
 }: WidgetCardProps) => {
-    const { display_name: title, description, icon_url, href, theme_color } = widgetType;
+    const { display_name: title, description, short_description, icon_url, href, theme_color } = widgetType;
     const isActive = widgetType.availability === "active" || (widgetType.availability === "whitelist_only" && isWhitelisted);
     const isEnabled = apiWidget?.enabled || false;
     const hasMultipleConfigs = widgetType.slug === "random-pool";
@@ -69,7 +68,7 @@ export const WidgetCard = ({
                     )}
                 </div>
                 <CardDescription className="text-base">
-                    {getWidgetOverview(widgetType.slug, description)}
+                    {short_description || description}
                 </CardDescription>
                 {(hasMultipleConfigs || apiWidget?.widget_type?.cost !== undefined) && (
                     <div className="flex items-center gap-1 mt-1">

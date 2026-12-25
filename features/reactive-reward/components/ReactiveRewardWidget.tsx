@@ -14,7 +14,6 @@ import WidgetStepperItems from "@/components/widget/WidgetStepper/WidgetStepperI
 import { WidgetEnableStepContent, WidgetOverlayStepContent, WidgetSettingsStepContent } from "@/components/widget/WidgetSetupStepContent";
 import { WidgetQuotaDialog } from "@/components/widget/WidgetQuotaDialog";
 import { WidgetConfigLayout } from "@/components/widget/layout/WidgetConfigLayout";
-import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
 import WidgetQuickStartCard from "@/components/widget/widget-tab-card/WidgetQuickStartCard";
 import WidgetSettingsCard from "@/components/widget/widget-tab-card/WidgetSettingsCard/WidgetSettingsCard";
@@ -67,7 +66,7 @@ export function ReactiveRewardWidget({ initialConfig, widgetType }: { initialCon
                                 isLoading={isSaving}
                             >
                                 <p className="text-foreground text-base leading-relaxed">
-                                    {WIDGET_OVERVIEWS["reactive-reward"]}
+                                    เมื่อผู้ชมแลกแต้มช่อง วิดเจ็ตนี้จะเล่นรูป เสียง หรือวิดีโอที่คุณเลือกบนหน้าจอสตรีมทันที ตั้งได้หลายแต้มช่องในวิดเจ็ตเดียว และใช้ลิงก์ OBS แค่ลิงก์เดียว
                                 </p>
                                 <div className="grid gap-4 md:grid-cols-2">
                                     <div className="bg-card rounded-xl border p-4">

@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-import { WIDGET_OVERVIEWS } from "@/constants/widgetOverviews";
 import ExtensionImage from "@/public/extension.png"
 
 import WidgetOverviewCard from "@/components/widget/widget-tab-card/WidgetOverviewCard";
@@ -100,7 +99,7 @@ export function ExportVideoWidget({ initialConfig, initialRequiresProPlan = fals
                             isLoading={controller.isSaving}
                         >
                             <p className="text-foreground text-base leading-relaxed">
-                                {WIDGET_OVERVIEWS["export-video"]}
+                                อยากเก็บวิดีโอสตรีมย้อนหลังทุกอันของคุณไว้ดูนานๆ หรือเอาไปลง YouTube แต่ขี้เกียจโหลดแล้วอัปโหลดใหม่เองทุกครั้งใช่ไหม? วิดเจ็ตนี้จะทำการส่งออก วิดีโอสตรีมล่าสุดของคุณไปยัง YouTube โดยอัตโนมัติทันทีที่คุณจบการสตรีม
                             </p>
                             <div className="grid gap-4 md:grid-cols-2">
                                 <div className="p-4 border rounded-xl bg-card">
